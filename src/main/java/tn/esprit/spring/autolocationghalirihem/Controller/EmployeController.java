@@ -1,29 +1,26 @@
+
 package tn.esprit.spring.autolocationghalirihem.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import tn.esprit.spring.autolocationghalirihem.DTOs.EmployeDTO;
 import tn.esprit.spring.autolocationghalirihem.Entity.Employe;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IEmployeService;
-
-import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @AllArgsConstructor
-@Tag(name="gestion employe")
+@Tag(name = "gestion employe")
 @RestController
 @RequestMapping("/employer")
 public class EmployeController {
 
     private final IEmployeService employeService;
-    @Operation(description = "cette methode permet d'ajouter")
 
+    @Operation(description = "Cette méthode permet d'ajouter un employé")
     @PostMapping("/add")
     public Employe creer(@RequestBody Employe employee) {
         return employeService.creer(employee);
@@ -49,9 +46,18 @@ public class EmployeController {
         employeService.supprimer(id);
     }
 
-    @PutMapping("/affecterEmployeAgence/{idAgence}/{idEmploye}")
-    public Employe affecterEmployeAgence(@PathVariable long idA, @PathVariable long idE) {
+    @PutMapping("/affecterEmployeAgence/{idA}/{idE}")
+    public Employe affecterEmployeAgence(
+            @PathVariable("idA") long idA,
+            @PathVariable("idE") long idE) {
 
         return employeService.affecterEmployeAgence(idA, idE);
+    }
+
+    // Nouvelle méthode : récupérer un employé sous forme de DTO
+    @Operation(description = "Cette méthode permet de récupérer un employé avec DTO")
+    @GetMapping("/dto/{id}")
+    public EmployeDTO obtenirEmployeDTO(@PathVariable Long id) {
+        return employeService.obtenirEmployeDTO(id);
     }
 }

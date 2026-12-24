@@ -1,7 +1,9 @@
-
 package tn.esprit.spring.autolocationghalirihem.Repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.Entity.StatutVehicule;
 
@@ -100,4 +102,10 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // 29. Vérifier si une agence possède des véhicules
     boolean existsByAgence_IdAgence(Long idAgence);
+
+    // ========== ATELIER JPQL ==========
+
+    // 30. Afficher les véhicules appartenant à une agence donnée
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

@@ -4,6 +4,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import tn.esprit.spring.autolocationghalirihem.DTOs.VehiculeDTO;
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IVehiculeService;
 
@@ -50,7 +52,10 @@ public class VehiculeController {
 
     @Operation(description = "cette methode permet d'affecter un equipement a un vehicule")
     @PutMapping("/affecterVehiculeEquipement/{idv}/{ide}")
-    public Vehicule affecterVehiculeEquipement(@PathVariable Long idv, @PathVariable Long ide) {
+    public Vehicule affecterVehiculeEquipement(
+            @PathVariable Long idv,
+            @PathVariable Long ide) {
+
         return vehiculeService.affecterVehiculeEquipement(idv, ide);
     }
 
@@ -114,5 +119,31 @@ public class VehiculeController {
     @GetMapping("/tarif/inferieur")
     public List<Vehicule> tarifInferieur(@RequestParam BigDecimal tarif) {
         return vehiculeService.rechercherTarifInferieur(tarif);
+    }
+
+    // ========== DTO VEHICULE ==========
+
+    @Operation(description = "Cette methode permet de recuperer un vehicule avec DTO")
+    @GetMapping("/dto/{id}")
+    public VehiculeDTO obtenirVehiculeDTO(@PathVariable Long id) {
+        return vehiculeService.obtenirVehiculeDTO(id);
+    }
+
+    // ========== JPQL SANS DTO ==========
+
+    @Operation(description = "Afficher les véhicules appartenant à une agence donnée")
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    // ========== JPQL AVEC DTO ==========
+
+    @Operation(description = "Afficher les véhicules d'une agence avec DTO")
+    @GetMapping("/agence/dto/{idAgence}")
+    public List<VehiculeDTO> getVehiculesByAgenceDTO(
+            @PathVariable Long idAgence) {
+
+        return vehiculeService.getVehiculesByAgenceDTO(idAgence);
     }
 }

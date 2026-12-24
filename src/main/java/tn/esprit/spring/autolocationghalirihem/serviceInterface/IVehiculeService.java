@@ -1,6 +1,6 @@
-
 package tn.esprit.spring.autolocationghalirihem.serviceInterface;
 
+import tn.esprit.spring.autolocationghalirihem.DTOs.VehiculeDTO;
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.Entity.StatutVehicule;
 
@@ -54,4 +54,13 @@ public interface IVehiculeService {
     List<Vehicule> rechercherAvecAgence();
     long compterParAgence(Long idAgence);
     boolean agencePossedeVehicules(Long idAgence);
+
+    // ========== DTO ==========
+    VehiculeDTO obtenirVehiculeDTO(Long id);
+
+    // ========== JPQL SANS DTO ==========
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
+    // ========== JPQL AVEC DTO ==========
+    List<VehiculeDTO> getVehiculesByAgenceDTO(Long idAgence);
 }

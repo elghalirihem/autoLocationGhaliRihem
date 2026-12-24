@@ -1,4 +1,3 @@
-
 package tn.esprit.spring.autolocationghalirihem.ServiceIMPL;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -6,6 +5,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tn.esprit.spring.autolocationghalirihem.mapper.VehiculeMapper;
+import tn.esprit.spring.autolocationghalirihem.DTOs.VehiculeDTO;
 import tn.esprit.spring.autolocationghalirihem.Entity.Equipement;
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.Entity.StatutVehicule;
@@ -20,6 +21,7 @@ import java.util.List;
 @AllArgsConstructor
 public class VehiculeService implements IVehiculeService {
 
+    private final VehiculeMapper vehiculeMapper;
     private final VehiculeRepository vehiculeRepository;
     private final EquipementRepository equipementRepository;
 
@@ -57,6 +59,7 @@ public class VehiculeService implements IVehiculeService {
     @Transactional
     @Override
     public Vehicule affecterVehiculeEquipement(Long idv, Long ide) {
+
         Vehicule v = obtenir(idv);
 
         Equipement e = equipementRepository.findById(ide)
@@ -245,5 +248,35 @@ public class VehiculeService implements IVehiculeService {
     @Override
     public boolean agencePossedeVehicules(Long idAgence) {
         return vehiculeRepository.existsByAgence_IdAgence(idAgence);
+    }
+
+    // ========== DTO VEHICULE ==========
+
+    @Override
+    public VehiculeDTO obtenirVehiculeDTO(Long id) {
+
+        Vehicule vehicule = obtenir(id);
+
+        return vehiculeMapper.toDTO(vehicule);
+    }
+
+    // ========== JPQL SANS DTO ==========
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    // ========== JPQL AVEC DTO ==========
+
+    @Override
+    public List<VehiculeDTO> getVehiculesByAgenceDTO(Long idAgence) {
+
+        List<Vehicule> vehicules =
+                vehiculeRepository.getVehiculesByAgence(idAgence);
+
+        return vehicules.stream()
+                .map(vehiculeMapper::toDTO)
+                .toList();
     }
 }
