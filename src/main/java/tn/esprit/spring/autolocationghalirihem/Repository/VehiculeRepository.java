@@ -1,3 +1,4 @@
+
 package tn.esprit.spring.autolocationghalirihem.Repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -6,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.Entity.StatutVehicule;
+import tn.esprit.spring.autolocationghalirihem.Entity.CategorieVehicule;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -15,97 +17,117 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     // 1. Rechercher par marque
     List<Vehicule> findByMarque(String marque);
 
-    // 2. Marque contenant un mot
+    // 2. Rechercher par catégorie
+    List<Vehicule> findByCategorie(CategorieVehicule categorie);
+
+    List<Vehicule> findByCategorieOrCategorie(
+            CategorieVehicule categorie1,
+            CategorieVehicule categorie2);
+
+    // 3. Marque contenant un mot
     List<Vehicule> findByMarqueContaining(String mot);
 
-    // 3. Marque commençant par
+    // 4. Marque commençant par
     List<Vehicule> findByMarqueStartingWith(String prefixe);
 
-    // 4. Marque se terminant par
+    // 5. Marque se terminant par
     List<Vehicule> findByMarqueEndingWith(String suffixe);
 
-    // 5. Marque sans tenir compte de la casse
+    // 6. Marque sans tenir compte de la casse
     List<Vehicule> findByMarqueIgnoreCase(String marque);
 
-    // 6. Rechercher par modèle
+    // 7. Rechercher par modèle
     List<Vehicule> findByModele(String modele);
 
-    // 7. Vérifier une immatriculation
+    // 8. Vérifier une immatriculation
     boolean existsByImmatriculation(String immatriculation);
 
-    // 8. Compter par marque
+    // 9. Compter par marque
     long countByMarque(String marque);
 
-    // 9. Tarif supérieur
+    // 10. Tarif supérieur
     List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
 
-    // 10. Tarif inférieur
+    // 11. Tarif inférieur
     List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
 
-    // 11. Tarif supérieur ou égal
+    // 12. Tarif supérieur ou égal
     List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
 
-    // 12. Tarif entre deux valeurs
+    // 13. Tarif entre deux valeurs
     List<Vehicule> findByTarifJournalierBetween(
             BigDecimal min, BigDecimal max);
 
-    // 13. Tri croissant
+    // 14. Tri croissant
     List<Vehicule> findAllByOrderByTarifJournalierAsc();
 
-    // 14. Tri décroissant
+    // 15. Tri décroissant
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
 
-    // 15. Marque triée par tarif croissant
+    // 16. Marque triée par tarif croissant
     List<Vehicule> findByMarqueOrderByTarifJournalierAsc(String marque);
 
-    // 16. Marque et tarif supérieur
+    // 17. Marque et tarif supérieur
     List<Vehicule> findByMarqueAndTarifJournalierGreaterThan(
             String marque, BigDecimal tarif);
 
-    // 17. Marque OU modèle
+    // Marque ET tarif inférieur
+    List<Vehicule> findByMarqueAndTarifJournalierLessThan(
+            String marque, BigDecimal tarif);
+
+    // 18. Marque OU modèle
     List<Vehicule> findByMarqueOrModele(String marque, String modele);
 
-    // 18. Marque dans une liste
+    // 19. Marque dans une liste
     List<Vehicule> findByMarqueIn(List<String> marques);
 
-    // 19. Marque absente d'une liste
+    // 20. Marque absente d'une liste
     List<Vehicule> findByMarqueNotIn(List<String> marques);
 
-    // 20. Rechercher par statut
+    // 21. Rechercher par statut
     List<Vehicule> findByStatut(StatutVehicule statut);
 
-    // 21. Véhicules par statut triés par tarif croissant
+    // 22. Véhicules par statut triés par tarif croissant
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(
             StatutVehicule statut);
 
-    // 22. Véhicules d'une agence
+    // 23. Véhicules d'une agence
     List<Vehicule> findByAgence_IdAgence(Long idAgence);
 
-    // 23. Véhicules d'une agence d'une ville donnée
+    // 24. Véhicules d'une agence d'une ville donnée
     List<Vehicule> findByAgence_Ville(String ville);
 
-    // 24. Véhicules d'une agence dont le nom contient un mot
+    // 25. Véhicules d'une agence dont le nom contient un mot
     List<Vehicule> findByAgence_NomContaining(String nom);
 
-    // 25. Véhicules d'une agence et d'une marque
+    // 26. Véhicules d'une agence et d'une marque
     List<Vehicule> findByAgence_IdAgenceAndMarque(
             Long idAgence, String marque);
 
-    // 26. Véhicules sans agence
+    // 27. Véhicules sans agence
     List<Vehicule> findByAgenceIsNull();
 
-    // 27. Véhicules affectés à une agence
+    // 28. Véhicules affectés à une agence
     List<Vehicule> findByAgenceIsNotNull();
 
-    // 28. Compter les véhicules d'une agence
+    // 29. Compter les véhicules d'une agence
     long countByAgence_IdAgence(Long idAgence);
 
-    // 29. Vérifier si une agence possède des véhicules
+    // 30. Vérifier si une agence possède des véhicules
     boolean existsByAgence_IdAgence(Long idAgence);
 
     // ========== ATELIER JPQL ==========
 
-    // 30. Afficher les véhicules appartenant à une agence donnée
+    // Afficher les véhicules appartenant à une agence donnée
     @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
     List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
+
+    List<Vehicule> findByModeleStartingWith(String prefixe);
+
+    // 31. Rechercher par marque ET statut
+    List<Vehicule> findByMarqueAndStatut(
+            String marque, StatutVehicule statut);
+    // Compter le nombre de véhicules de chaque agence
+    @Query("SELECT v.agence.idAgence, COUNT(v) FROM Vehicule v GROUP BY v.agence.idAgence")
+    List<Object[]> countVehiculesByAgence();
 }

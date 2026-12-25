@@ -1,3 +1,4 @@
+
 package tn.esprit.spring.autolocationghalirihem.ServiceIMPL;
 
 import lombok.AllArgsConstructor;
@@ -18,6 +19,7 @@ public class AgenceService implements IAgenceService {
     public Agence creer(Agence agence) {
         return agenceRepository.save(agence);
     }
+
     @Override
     public Agence obtenir(Long id) {
         return agenceRepository.findById(id).orElse(null);
@@ -41,5 +43,15 @@ public class AgenceService implements IAgenceService {
     @Override
     public void supprimer(Long id) {
         agenceRepository.deleteById(id);
+    }
+
+
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+    @Override
+    public List<Agence> rechercherNomSeTerminantPar(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
     }
 }

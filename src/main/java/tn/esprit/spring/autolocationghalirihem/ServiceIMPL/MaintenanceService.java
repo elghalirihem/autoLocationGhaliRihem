@@ -7,6 +7,7 @@ import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.Repository.MaintenanceRepository;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -48,5 +49,12 @@ public class MaintenanceService implements IMaintenanceService {
     @Override
     public void supprimer(Long id) {
         maintenanceRepository.deleteById(id);
+    }
+    //  Rechercher les maintenances entre deux dates
+    @Override
+    public List<Maintenance> rechercherParDateFinEntre(
+            LocalDate dateDebut,
+            LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

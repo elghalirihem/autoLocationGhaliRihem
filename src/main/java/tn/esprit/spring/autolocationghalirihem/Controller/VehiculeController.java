@@ -1,5 +1,6 @@
-package tn.esprit.spring.autolocationghalirihem.Controller;
 
+package tn.esprit.spring.autolocationghalirihem.Controller;
+import tn.esprit.spring.autolocationghalirihem.Entity.StatutVehicule;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -7,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import tn.esprit.spring.autolocationghalirihem.DTOs.VehiculeDTO;
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
+import tn.esprit.spring.autolocationghalirihem.Entity.CategorieVehicule;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IVehiculeService;
 
 import java.math.BigDecimal;
@@ -55,16 +57,24 @@ public class VehiculeController {
     public Vehicule affecterVehiculeEquipement(
             @PathVariable Long idv,
             @PathVariable Long ide) {
-
         return vehiculeService.affecterVehiculeEquipement(idv, ide);
     }
 
     // ===== Recherches =====
 
+    // 1. Recherche par marque
     @Operation(description = "Rechercher les vehicules d'une marque")
     @GetMapping("/marque")
     public List<Vehicule> parMarque(@RequestParam String marque) {
         return vehiculeService.rechercherParMarque(marque);
+    }
+
+    // 2. Recherche par catégorie
+    @Operation(description = "Rechercher les vehicules par categorie")
+    @GetMapping("/categorie")
+    public List<Vehicule> parCategorie(
+            @RequestParam CategorieVehicule categorie) {
+        return vehiculeService.rechercherParCategorie(categorie);
     }
 
     @Operation(description = "Rechercher les vehicules dont la marque contient un mot")
@@ -143,7 +153,68 @@ public class VehiculeController {
     @GetMapping("/agence/dto/{idAgence}")
     public List<VehiculeDTO> getVehiculesByAgenceDTO(
             @PathVariable Long idAgence) {
-
         return vehiculeService.getVehiculesByAgenceDTO(idAgence);
+    }
+    @Operation(description = "Rechercher les vehicules par statut")
+    @GetMapping("/statut")
+    public List<Vehicule> parStatut(@RequestParam StatutVehicule statut) {
+        return vehiculeService.rechercherParStatut(statut);
+    }
+    @Operation(description = "Rechercher les vehicules dont le modele commence par une valeur")
+    @GetMapping("/modele/commence")
+    public List<Vehicule> modeleCommence(@RequestParam String prefixe) {
+        return vehiculeService.rechercherModeleCommencantPar(prefixe);
+    }
+    @Operation(description = "Vehicules dont le tarif est superieur ou egal a une valeur")
+    @GetMapping("/tarif/superieur-ou-egal")
+    public List<Vehicule> tarifSuperieurOuEgal(@RequestParam BigDecimal tarif) {
+        return vehiculeService.rechercherTarifSuperieurOuEgal(tarif);
+    }
+    // Exercice 11 : Rechercher les véhicules par marque ET statut
+    @Operation(description = "Rechercher les vehicules par marque et statut")
+    @GetMapping("/marque-statut")
+    public List<Vehicule> parMarqueEtStatut(
+            @RequestParam String marque,
+            @RequestParam StatutVehicule statut) {
+
+        return vehiculeService.rechercherParMarqueEtStatut(marque, statut);
+    }
+    //  Catégorie SUV OU BERLINE
+    @Operation(description = "Rechercher les vehicules par categorie SUV ou BERLINE")
+    @GetMapping("/categorie/ou")
+    public List<Vehicule> parCategorieOu(
+            @RequestParam CategorieVehicule categorie1,
+            @RequestParam CategorieVehicule categorie2) {
+
+        return vehiculeService.rechercherParCategorieOuCategorie(
+                categorie1, categorie2);
+    }
+    //  Rechercher par marque ET tarif inférieur
+    @Operation(description = "Rechercher les vehicules par marque et tarif inferieur")
+    @GetMapping("/marque-tarif-inferieur")
+    public List<Vehicule> parMarqueEtTarifInferieur(
+            @RequestParam String marque,
+            @RequestParam BigDecimal tarif) {
+
+        return vehiculeService.rechercherMarqueEtTarifInferieur(
+                marque, tarif);
+    }
+    //  Véhicules disponibles triés par tarif croissant
+    @Operation(description = "Rechercher les véhicules disponibles triés par tarif croissant")
+    @GetMapping("/disponibles/tri-tarif")
+    public List<Vehicule> rechercherDisponiblesTries() {
+        return vehiculeService.rechercherDisponibles();
+    }
+    // Véhicules triés par tarif décroissant
+    @Operation(description = "Rechercher tous les véhicules triés par tarif décroissant")
+    @GetMapping("/tri-tarif/decroissant")
+    public List<Vehicule> rechercherParTarifDecroissant() {
+        return vehiculeService.rechercherParTarifDecroissant();
+    }
+    //  compter les véhicules par agence
+    @Operation(description = "Compter le nombre de véhicules de chaque agence")
+    @GetMapping("/count-par-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
     }
 }

@@ -37,6 +37,11 @@ public class ReservationService implements IReservationService {
     }
 
     @Override
+    public List<Reservation> rechercherParDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
     public List<Reservation> listerTous() {
         return reservationRepository.findAll();
     }
@@ -71,5 +76,20 @@ public class ReservationService implements IReservationService {
 
         System.out.println("Nombre de réservations terminées : "
                 + reservations.size());
+    }
+    //  Rechercher les réservations par date de fin avant une date
+    @Override
+    public List<Reservation> rechercherParDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
+    }
+    // JPQL
+    @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 }

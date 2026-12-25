@@ -8,7 +8,7 @@ import tn.esprit.spring.autolocationghalirihem.Entity.Client;
 import tn.esprit.spring.autolocationghalirihem.Entity.Reservation;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IReservationService;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IClientService;
-
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -53,5 +53,32 @@ public class ReservationController {
     @PostMapping("/ajouterReservation")
     public Client ajouterReservation(@RequestBody Client client) {
         return iClientService.AjouterClientReservation(client);
+    }
+    //  Rechercher les réservations dont la date de début est après une date
+    @Operation(description = "Rechercher les reservations par date de debut apres une date donnee")
+    @GetMapping("/date-debut/apres")
+    public List<Reservation> rechercherParDateDebutApres(
+            @RequestParam LocalDate date) {
+        return reservationService.rechercherParDateDebutApres(date);
+    }
+    //  Rechercher les réservations dont la date de fin est avant une date
+    @Operation(description = "Rechercher les reservations par date de fin avant une date donnee")
+    @GetMapping("/date-fin/avant")
+    public List<Reservation> rechercherParDateFinAvant(
+            @RequestParam LocalDate date) {
+        return reservationService.rechercherParDateFinAvant(date);
+    }
+    //  JPQL
+    @Operation(description = "Afficher les réservations effectuées par un client")
+    @GetMapping("/client/{idClient}")
+    public List<Reservation> getReservationsByClient(
+            @PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @Operation(description = "Compter le nombre de réservations effectuées par chaque client")
+    @GetMapping("/count-par-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
     }
 }

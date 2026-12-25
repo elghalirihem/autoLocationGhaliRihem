@@ -1,3 +1,4 @@
+
 package tn.esprit.spring.autolocationghalirihem.ServiceIMPL;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -10,6 +11,7 @@ import tn.esprit.spring.autolocationghalirihem.DTOs.VehiculeDTO;
 import tn.esprit.spring.autolocationghalirihem.Entity.Equipement;
 import tn.esprit.spring.autolocationghalirihem.Entity.Vehicule;
 import tn.esprit.spring.autolocationghalirihem.Entity.StatutVehicule;
+import tn.esprit.spring.autolocationghalirihem.Entity.CategorieVehicule;
 import tn.esprit.spring.autolocationghalirihem.Repository.EquipementRepository;
 import tn.esprit.spring.autolocationghalirihem.Repository.VehiculeRepository;
 import tn.esprit.spring.autolocationghalirihem.serviceInterface.IVehiculeService;
@@ -73,7 +75,7 @@ public class VehiculeService implements IVehiculeService {
         return v;
     }
 
-    // ========== Recherches 1 à 29 ==========
+    // ========== Recherches ==========
 
     // 1. Rechercher par marque
     @Override
@@ -81,170 +83,199 @@ public class VehiculeService implements IVehiculeService {
         return vehiculeRepository.findByMarque(marque);
     }
 
-    // 2. Marque contenant un mot
+    // 2. Rechercher par catégorie
+    @Override
+    public List<Vehicule> rechercherParCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    // 3. Catégorie SUV OU BERLINE
+    @Override
+    public List<Vehicule> rechercherParCategorieOuCategorie(
+            CategorieVehicule categorie1,
+            CategorieVehicule categorie2) {
+
+        return vehiculeRepository.findByCategorieOrCategorie(
+                categorie1, categorie2);
+    }
+
+    // 4. Marque contenant un mot
     @Override
     public List<Vehicule> rechercherMarqueContenant(String mot) {
         return vehiculeRepository.findByMarqueContaining(mot);
     }
 
-    // 3. Marque commençant par
+    // 5. Marque commençant par
     @Override
     public List<Vehicule> rechercherMarqueCommencantPar(String prefixe) {
         return vehiculeRepository.findByMarqueStartingWith(prefixe);
     }
 
-    // 4. Marque se terminant par
+    // 6. Marque se terminant par
     @Override
     public List<Vehicule> rechercherMarqueSeTerminantPar(String suffixe) {
         return vehiculeRepository.findByMarqueEndingWith(suffixe);
     }
 
-    // 5. Recherche sans tenir compte de la casse
+    // 7. Recherche sans tenir compte de la casse
     @Override
     public List<Vehicule> rechercherParMarqueIgnoreCase(String marque) {
         return vehiculeRepository.findByMarqueIgnoreCase(marque);
     }
 
-    // 6. Rechercher par modèle
+    // 8. Rechercher par modèle
     @Override
     public List<Vehicule> rechercherParModele(String modele) {
         return vehiculeRepository.findByModele(modele);
     }
 
-    // 7. Vérifier l'immatriculation
+    // 9. Modèle commençant par
+    @Override
+    public List<Vehicule> rechercherModeleCommencantPar(String prefixe) {
+        return vehiculeRepository.findByModeleStartingWith(prefixe);
+    }
+
+    // 10. Vérifier l'immatriculation
     @Override
     public boolean existeParImmatriculation(String immatriculation) {
         return vehiculeRepository.existsByImmatriculation(immatriculation);
     }
 
-    // 8. Compter par marque
+    // 11. Compter par marque
     @Override
     public long compterParMarque(String marque) {
         return vehiculeRepository.countByMarque(marque);
     }
 
-    // 9. Tarif supérieur à
+    // 12. Tarif supérieur à
     @Override
     public List<Vehicule> rechercherTarifSuperieur(BigDecimal tarif) {
         return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
     }
 
-    // 10. Tarif inférieur à
+    // 13. Tarif inférieur à
     @Override
     public List<Vehicule> rechercherTarifInferieur(BigDecimal tarif) {
         return vehiculeRepository.findByTarifJournalierLessThan(tarif);
     }
 
-    // 11. Tarif supérieur ou égal
+    // 14. Tarif supérieur ou égal
     @Override
     public List<Vehicule> rechercherTarifSuperieurOuEgal(BigDecimal tarif) {
         return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
     }
 
-    // 12. Tarif entre deux valeurs
+    // 15. Tarif entre deux valeurs
     @Override
     public List<Vehicule> rechercherTarifEntre(BigDecimal min, BigDecimal max) {
         return vehiculeRepository.findByTarifJournalierBetween(min, max);
     }
 
-    // 13. Trier par tarif croissant
+    // 16. Trier par tarif croissant
     @Override
     public List<Vehicule> trierTarifCroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierAsc();
     }
 
-    // 14. Trier par tarif décroissant
+    // 17. Trier par tarif décroissant
     @Override
     public List<Vehicule> trierTarifDecroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
-    // 15. Rechercher une marque et trier par tarif croissant
+    // 18. Rechercher une marque et trier par tarif croissant
     @Override
     public List<Vehicule> rechercherMarqueTriee(String marque) {
         return vehiculeRepository.findByMarqueOrderByTarifJournalierAsc(marque);
     }
 
-    // 16. Marque et tarif supérieur
+    // 19. Marque et tarif supérieur
     @Override
     public List<Vehicule> rechercherMarqueEtTarif(String marque, BigDecimal tarif) {
         return vehiculeRepository.findByMarqueAndTarifJournalierGreaterThan(marque, tarif);
     }
 
-    // 17. Marque OU modèle
+    // 20. Marque OU modèle
     @Override
     public List<Vehicule> rechercherMarqueOuModele(String marque, String modele) {
         return vehiculeRepository.findByMarqueOrModele(marque, modele);
     }
 
-    // 18. Marque dans une liste
+    // 21. Marque dans une liste
     @Override
     public List<Vehicule> rechercherMarquesDansListe(List<String> marques) {
         return vehiculeRepository.findByMarqueIn(marques);
     }
 
-    // 19. Marque hors d'une liste
+    // 22. Marque hors d'une liste
     @Override
     public List<Vehicule> rechercherMarquesHorsListe(List<String> marques) {
         return vehiculeRepository.findByMarqueNotIn(marques);
     }
 
-    // 20. Rechercher par statut
+    // 23. Rechercher par statut
     @Override
     public List<Vehicule> rechercherParStatut(StatutVehicule statut) {
         return vehiculeRepository.findByStatut(statut);
     }
 
-    // 21. Véhicules disponibles triés par tarif croissant
+    // 24. Rechercher par marque ET statut
+    @Override
+    public List<Vehicule> rechercherParMarqueEtStatut(
+            String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    // 25. Véhicules disponibles triés par tarif croissant
     @Override
     public List<Vehicule> rechercherDisponibles() {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(
                 StatutVehicule.DISPONIBLE);
     }
 
-    // 22. Véhicules d'une agence
+    // 26. Véhicules d'une agence
     @Override
     public List<Vehicule> rechercherParAgence(Long idAgence) {
         return vehiculeRepository.findByAgence_IdAgence(idAgence);
     }
 
-    // 23. Véhicules d'une agence située dans une ville
+    // 27. Véhicules d'une agence située dans une ville
     @Override
     public List<Vehicule> rechercherParVilleAgence(String ville) {
         return vehiculeRepository.findByAgence_Ville(ville);
     }
 
-    // 24. Véhicules d'une agence dont le nom contient un mot
+    // 28. Véhicules d'une agence dont le nom contient un mot
     @Override
     public List<Vehicule> rechercherParNomAgence(String nom) {
         return vehiculeRepository.findByAgence_NomContaining(nom);
     }
 
-    // 25. Véhicules d'une agence et d'une marque
+    // 29. Véhicules d'une agence et d'une marque
     @Override
     public List<Vehicule> rechercherParAgenceEtMarque(Long idAgence, String marque) {
         return vehiculeRepository.findByAgence_IdAgenceAndMarque(idAgence, marque);
     }
 
-    // 26. Véhicules sans agence
+    // 30. Véhicules sans agence
     @Override
     public List<Vehicule> rechercherSansAgence() {
         return vehiculeRepository.findByAgenceIsNull();
     }
 
-    // 27. Véhicules avec agence
+    // 31. Véhicules avec agence
     @Override
     public List<Vehicule> rechercherAvecAgence() {
         return vehiculeRepository.findByAgenceIsNotNull();
     }
 
-    // 28. Compter les véhicules d'une agence
+    // 32. Compter les véhicules d'une agence
     @Override
     public long compterParAgence(Long idAgence) {
         return vehiculeRepository.countByAgence_IdAgence(idAgence);
     }
 
-    // 29. Vérifier si une agence possède des véhicules
+    // 33. Vérifier si une agence possède des véhicules
     @Override
     public boolean agencePossedeVehicules(Long idAgence) {
         return vehiculeRepository.existsByAgence_IdAgence(idAgence);
@@ -254,9 +285,7 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public VehiculeDTO obtenirVehiculeDTO(Long id) {
-
         Vehicule vehicule = obtenir(id);
-
         return vehiculeMapper.toDTO(vehicule);
     }
 
@@ -271,12 +300,30 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public List<VehiculeDTO> getVehiculesByAgenceDTO(Long idAgence) {
-
         List<Vehicule> vehicules =
                 vehiculeRepository.getVehiculesByAgence(idAgence);
 
         return vehicules.stream()
                 .map(vehiculeMapper::toDTO)
                 .toList();
+    }
+    //  Marque ET tarif inférieur
+    @Override
+    public List<Vehicule> rechercherMarqueEtTarifInferieur(
+            String marque, BigDecimal tarif) {
+
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(
+                marque, tarif);
+    }
+
+    // Véhicules triés par tarif décroissant
+    @Override
+    public List<Vehicule> rechercherParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
+    //  compter les véhicules par agence
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
     }
 }

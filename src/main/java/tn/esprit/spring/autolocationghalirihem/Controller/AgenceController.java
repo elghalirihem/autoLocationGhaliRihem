@@ -1,3 +1,4 @@
+
 package tn.esprit.spring.autolocationghalirihem.Controller;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -46,4 +47,17 @@ public class AgenceController {
     public void supprimer(@PathVariable Long id) {
         agenceService.supprimer(id);
     }
+
+    // Rechercher les agences par ville
+    @Operation(description = "Rechercher les agences par ville")
+    @GetMapping("/ville")
+    public List<Agence> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+    @Operation(description = "Rechercher les agences dont le nom se termine par une valeur")
+    @GetMapping("/nom/termine")
+    public List<Agence> nomTermine(@RequestParam String suffixe) {
+        return agenceService.rechercherNomSeTerminantPar(suffixe);
+    }
+
 }
